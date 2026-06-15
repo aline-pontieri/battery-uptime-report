@@ -1,5 +1,5 @@
 """
-Weekly battery uptime report — FR & GB.
+Weekly battery uptime report — all countries.
 
 Usage:
     python run.py --start 2026-03-30 --end 2026-05-14
@@ -98,7 +98,7 @@ def compute_weekly(df: pd.DataFrame) -> pd.DataFrame:
     df.rename(columns={"hour_bucket": "timestamp", "capacity_state_off_charge": "SOC"}, inplace=True)
     df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce").dt.floor("h")
 
-    df_base = df[df["country"].isin(["FR", "GB"])][
+    df_base = df[df["country"].notna() & (df["country"] != "")][
         ["bloqs_id", "battery_name", "timestamp", "SOC", "country"]
     ].copy()
 
